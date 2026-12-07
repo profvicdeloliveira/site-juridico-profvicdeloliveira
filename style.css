@@ -1,35 +1,43 @@
 /* ==========================================================================
-   MATRIZ CROMÁTICA E TIPOGRÁFICA — PADRÃO EDITORIAL SSRN / ELSEVIER
-   Portfólio Acadêmico: Prof. Vicente de Oliveira
+   SISTEMA EDITORIAL DE ALTA PRECISÃO — VICENTEDEOLIVEIRA.COM.BR
+   Paleta: Azul-Noite Editorial • Petróleo Institucional • SSRN • Ouro Escovado
    ========================================================================== */
 
 :root {
-  /* Paleta Oficial inspirada na SSRN (Elsevier) */
-  --ssrn-logo-blue: #12487E;       /* Azul clássico do logotipo serifado SSRN */
-  --ssrn-navy-deep: #0D3B66;       /* Azul marinho profundo dos botões e cabeçalho */
-  --ssrn-interactive: #0066CC;     /* Azul acadêmico de links ativos e autor */
-  --ssrn-surface-ice: #F4F6F9;     /* Cinza-gelo dos painéis Paper Statistics */
-  --ssrn-surface-card: #FFFFFF;    /* Fundo branco de alto contraste para leitura */
-  --ssrn-bg-page: #FAFBFD;         /* Fundo geral da página levemente acetinado */
-  --ssrn-border-subtle: #DCE3EC;   /* Linhas divisórias editoriais */
-  --ssrn-heading-ink: #1A1A1A;     /* Grafite escuro dos títulos da SSRN */
-  --ssrn-body-slate: #2D3748;      /* Cinza ardósia para textos densos */
-  --ssrn-meta-muted: #5A6577;      /* Cinza médio para datas, páginas e locais */
+  /* Paleta Principal (Zero Preto Duro) */
+  --ink-navy: #102A43;             /* Títulos e âncoras de autoridade */
+  --ink-petroleum: #163A59;        /* Botões primários e acentos institucionais */
+  --ssrn-blue: #12487E;            /* Identidade SSRN / Elsevier */
+  --link-academic: #1A5699;        /* Links interativos limpos */
+  --ink-body: #334E68;             /* Corpo de texto em ardósia-marinho */
+  --ink-muted: #5C7287;            /* Metadados, datas e afiliações */
 
-  /* Famílias Tipográficas */
+  /* Superfícies com Contraste Real de Camadas */
+  --bg-canvas: #EEF2F6;            /* Fundo linho-frio para recortar os cards */
+  --surface-card: #FFFFFF;         /* Cartão editorial nítido */
+  --surface-tint: #F5F8FB;         /* Painéis internos (eLibrary, tags, nav) */
+  --border-hairline: #D8E1EB;      /* Divisórias finas */
+
+  /* Ouro Envelhecido Fosco (Acento de 5%) */
+  --gold-antique: #A88944;
+  --gold-deep: #6E541E;
+  --gold-surface-top: #FBF8F1;
+  --gold-surface-end: #EFE6D5;
+  --gold-border: rgba(168, 137, 68, 0.38);
+
+  /* Tipografia */
   --font-serif-title: 'Libre Baskerville', 'EB Garamond', Georgia, serif;
   --font-serif-wordmark: 'EB Garamond', 'Times New Roman', serif;
   --font-sans-body: 'Source Sans 3', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 
-  /* Espaçamento e Layout */
-  --max-width: 1080px;
+  /* Geometria e Profundidade */
+  --max-width: 1060px;
   --radius-sm: 4px;
-  --radius-md: 6px;
-  --shadow-card: 0 2px 8px rgba(13, 59, 102, 0.05);
-  --shadow-hover: 0 6px 16px rgba(18, 72, 126, 0.10);
+  --radius-md: 7px;
+  --shadow-card: 0 1px 2px rgba(16, 42, 67, 0.05), 0 4px 12px rgba(16, 42, 67, 0.04);
+  --shadow-hover: 0 4px 10px rgba(16, 42, 67, 0.07), 0 12px 24px rgba(16, 42, 67, 0.06);
 }
 
-/* Reset e Base */
 *, *::before, *::after {
   box-sizing: border-box;
   margin: 0;
@@ -43,9 +51,9 @@ html {
 
 body {
   font-family: var(--font-sans-body);
-  color: var(--ssrn-body-slate);
-  background-color: var(--ssrn-bg-page);
-  line-height: 1.68;
+  color: var(--ink-body);
+  background-color: var(--bg-canvas);
+  line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -67,109 +75,113 @@ body {
   border: 0;
 }
 
-/* Reprodução tipográfica fiel do Logotipo SSRN */
+/* Logotipo tipográfico SSRN */
 .ssrn-wordmark {
   font-family: var(--font-serif-wordmark);
-  color: var(--ssrn-logo-blue);
+  color: var(--ssrn-blue);
   font-weight: 700;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.05em;
   text-transform: uppercase;
   font-size: 1.06em;
 }
 
 /* ==========================================================================
-   CABEÇALHO INSTITUCIONAL E NAVEGAÇÃO
+   CABEÇALHO E NAVEGAÇÃO
    ========================================================================== */
 
 .site-header {
-  background-color: var(--ssrn-surface-card);
-  border-top: 5px solid var(--ssrn-navy-deep);
-  border-bottom: 1px solid var(--ssrn-border-subtle);
-  padding: 2.25rem 0 1.5rem;
-  box-shadow: 0 1px 4px rgba(13, 59, 102, 0.04);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F9FBFD 100%);
+  border-top: 4px solid var(--ink-navy);
+  box-shadow: inset 0 2px 0 rgba(168, 137, 68, 0.45), 0 2px 10px rgba(16, 42, 67, 0.05);
+  border-bottom: 1px solid var(--border-hairline);
+  padding: 2.4rem 0 1.6rem;
 }
 
 .header-inner {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1.35rem;
 }
 
 .identity-block h1 {
   font-family: var(--font-serif-title);
-  font-size: 2rem;
+  font-size: 2.05rem;
   font-weight: 700;
-  color: var(--ssrn-heading-ink);
-  letter-spacing: -0.01em;
-  margin-bottom: 0.35rem;
+  color: var(--ink-navy);
+  letter-spacing: -0.015em;
+  margin-bottom: 0.4rem;
 }
 
 .identity-block .subtitle {
-  font-size: 1.12rem;
+  font-size: 1.1rem;
   font-weight: 600;
-  color: var(--ssrn-logo-blue);
-  margin-bottom: 0.2rem;
+  color: var(--ssrn-blue);
+  margin-bottom: 0.25rem;
 }
 
 .identity-block .affiliation {
   font-size: 0.94rem;
-  color: var(--ssrn-meta-muted);
+  color: var(--ink-muted);
 }
 
 .main-nav ul {
   list-style: none;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
-  padding-top: 0.5rem;
-  border-top: 1px solid var(--ssrn-surface-ice);
+  gap: 0.55rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border-hairline);
 }
 
 .main-nav a {
   display: inline-block;
   font-family: var(--font-sans-body);
   font-weight: 600;
-  font-size: 0.95rem;
-  color: var(--ssrn-navy-deep);
+  font-size: 0.92rem;
+  color: var(--ink-navy);
   text-decoration: none;
-  padding: 0.45rem 0.95rem;
+  padding: 0.42rem 1rem;
   border-radius: var(--radius-sm);
-  background-color: var(--ssrn-surface-ice);
-  border: 1px solid transparent;
+  background-color: var(--surface-tint);
+  border: 1px solid var(--border-hairline);
   transition: all 0.2s ease;
 }
 
 .main-nav a:hover,
 .main-nav a:focus {
-  background-color: var(--ssrn-navy-deep);
+  background-color: var(--ink-petroleum);
+  border-color: var(--ink-petroleum);
   color: #FFFFFF;
 }
 
 /* ==========================================================================
-   SEÇÕES E TÍTULOS
+   ESTRUTURA DE SEÇÕES
    ========================================================================== */
 
 main {
-  padding: 2.5rem 0 3.5rem;
+  padding: 2.75rem 0 4rem;
 }
 
 .section-block {
-  margin-bottom: 3.25rem;
+  margin-bottom: 3.5rem;
 }
 
 .section-header {
-  margin-bottom: 1.5rem;
-  border-bottom: 2px solid var(--ssrn-border-subtle);
-  padding-bottom: 0.55rem;
+  margin-bottom: 1.65rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid var(--border-hairline);
+  display: flex;
+  align-items: center;
 }
 
 .section-header h2 {
   font-family: var(--font-serif-title);
-  font-size: 1.45rem;
+  font-size: 1.42rem;
   font-weight: 700;
-  color: var(--ssrn-heading-ink);
-  border-left: 4px solid var(--ssrn-logo-blue);
-  padding-left: 0.75rem;
+  color: var(--ink-navy);
+  letter-spacing: -0.01em;
+  border-left: 3px solid var(--gold-antique);
+  padding-left: 0.85rem;
 }
 
 /* ==========================================================================
@@ -178,18 +190,18 @@ main {
 
 .ref-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
   gap: 1.25rem;
 }
 
 .ref-card {
-  background-color: var(--ssrn-surface-card);
-  border: 1px solid var(--ssrn-border-subtle);
-  border-top: 3px solid var(--ssrn-logo-blue);
-  border-radius: var(--radius-sm);
-  padding: 1.35rem;
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  border-top: 3px solid var(--ssrn-blue);
+  border-radius: var(--radius-md);
+  padding: 1.4rem;
   box-shadow: var(--shadow-card);
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
+  transition: box-shadow 0.22s ease, transform 0.22s ease;
 }
 
 .ref-card:hover {
@@ -199,11 +211,11 @@ main {
 
 .ref-card h3 {
   font-family: var(--font-serif-title);
-  font-size: 1.02rem;
-  color: var(--ssrn-navy-deep);
-  margin-bottom: 0.9rem;
-  padding-bottom: 0.45rem;
-  border-bottom: 1px solid var(--ssrn-surface-ice);
+  font-size: 1rem;
+  color: var(--ink-navy);
+  margin-bottom: 0.95rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--surface-tint);
 }
 
 .ref-card ul {
@@ -214,47 +226,53 @@ main {
 }
 
 .ref-card a {
-  color: var(--ssrn-interactive);
+  color: var(--link-academic);
   text-decoration: none;
   font-weight: 500;
-  font-size: 0.95rem;
+  font-size: 0.94rem;
   display: inline-block;
   transition: color 0.15s ease;
 }
 
 .ref-card a:hover {
-  color: var(--ssrn-navy-deep);
+  color: var(--ink-navy);
   text-decoration: underline;
 }
 
 .institution-list li a {
   display: flex;
   flex-direction: column;
-  background-color: var(--ssrn-surface-ice);
-  padding: 0.6rem 0.8rem;
+  background-color: var(--surface-tint);
+  padding: 0.65rem 0.85rem;
   border-radius: var(--radius-sm);
-  border-left: 3px solid var(--ssrn-logo-blue);
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--ssrn-blue);
   text-decoration: none !important;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.institution-list li a:hover {
+  background-color: #EDF3F9;
+  border-left-color: var(--gold-antique);
 }
 
 .inst-acronym {
   font-weight: 700;
-  color: var(--ssrn-navy-deep);
+  color: var(--ink-navy);
   font-size: 0.95rem;
 }
 
 .inst-name {
   font-size: 0.84rem;
-  color: var(--ssrn-meta-muted);
+  color: var(--ink-muted);
 }
 
 /* ==========================================================================
-   SEÇÕES 2 E 3: PUBLICAÇÕES E EVENTOS (CARDS EDITORIAIS SSRN)
+   SEÇÕES 2 E 3: CARDS EDITORIAIS DE PUBLICAÇÕES E EVENTOS
    ========================================================================== */
 
 .timeline-list {
   list-style: none;
-  counter-reset: scholarly-counter;
   display: flex;
   flex-direction: column;
   gap: 1.35rem;
@@ -262,15 +280,13 @@ main {
 
 .pub-card,
 .event-card {
-  counter-increment: scholarly-counter;
-  position: relative;
-  background-color: var(--ssrn-surface-card);
-  border: 1px solid var(--ssrn-border-subtle);
-  border-left: 4px solid var(--ssrn-logo-blue);
-  border-radius: var(--radius-sm);
-  padding: 1.5rem 1.75rem;
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  border-left: 4px solid var(--ssrn-blue);
+  border-radius: var(--radius-md);
+  padding: 1.65rem 1.85rem;
   box-shadow: var(--shadow-card);
-  transition: box-shadow 0.2s ease;
+  transition: box-shadow 0.22s ease, border-color 0.22s ease;
 }
 
 .pub-card:hover,
@@ -279,33 +295,35 @@ main {
 }
 
 .pub-card-featured {
-  border-top: 3px solid var(--ssrn-navy-deep);
-  border-left: 4px solid var(--ssrn-navy-deep);
+  background: linear-gradient(180deg, #FFFFFF 0%, #F7FAFD 100%);
+  border-top: 2px solid var(--ssrn-blue);
+  border-left: 4px solid var(--ink-petroleum);
 }
 
 .pub-badge-row {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.85rem;
 }
 
 .badge-ssrn {
-  background-color: var(--ssrn-surface-ice);
-  border: 1px solid var(--ssrn-border-subtle);
-  color: var(--ssrn-navy-deep);
-  font-size: 0.82rem;
+  background-color: #EAF1F8;
+  border: 1px solid #C6D8EA;
+  color: var(--ink-navy);
+  font-size: 0.8rem;
   font-weight: 600;
-  padding: 0.2rem 0.65rem;
+  padding: 0.22rem 0.7rem;
   border-radius: 3px;
 }
 
 .badge-meta {
-  background-color: #EEF2F6;
-  color: var(--ssrn-meta-muted);
-  font-size: 0.82rem;
+  background-color: var(--surface-tint);
+  border: 1px solid var(--border-hairline);
+  color: var(--ink-muted);
+  font-size: 0.8rem;
   font-weight: 500;
-  padding: 0.2rem 0.65rem;
+  padding: 0.22rem 0.7rem;
   border-radius: 3px;
 }
 
@@ -314,18 +332,20 @@ main {
   font-family: var(--font-serif-title);
   font-size: 1.18rem;
   font-weight: 700;
-  color: var(--ssrn-heading-ink);
-  line-height: 1.42;
-  margin-bottom: 0.45rem;
+  color: var(--ink-navy);
+  line-height: 1.44;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.5rem;
 }
 
 .pub-subtitle {
   display: block;
-  font-family: var(--font-serif-title);
-  font-weight: 400;
-  font-size: 1.02rem;
-  color: var(--ssrn-body-slate);
-  margin-top: 0.25rem;
+  font-family: var(--font-sans-body);
+  font-weight: 500;
+  font-size: 0.98rem;
+  color: var(--ink-body);
+  line-height: 1.5;
+  margin-top: 0.35rem;
 }
 
 .pub-subtitle-en {
@@ -333,93 +353,188 @@ main {
   font-family: var(--font-serif-title);
   font-style: italic;
   font-weight: 400;
-  font-size: 0.98rem;
-  color: var(--ssrn-logo-blue);
-  margin-top: 0.45rem;
-  padding-top: 0.4rem;
-  border-top: 1px dashed var(--ssrn-border-subtle);
+  font-size: 0.96rem;
+  color: var(--ssrn-blue);
+  margin-top: 0.5rem;
+  padding-top: 0.45rem;
+  border-top: 1px dashed var(--border-hairline);
 }
 
 .item-meta {
-  font-size: 0.92rem;
-  color: var(--ssrn-meta-muted);
-  font-weight: 500;
-  margin-bottom: 0.9rem;
+  font-size: 0.93rem;
+  color: var(--ink-muted);
+  font-weight: 400;
+  max-width: 72ch;
+  margin-bottom: 0.8rem;
 }
 
-/* Painel de Classificações SSRN (Inspirado em Paper Statistics / Alert Classifications) */
+/* Painel de Classificações SSRN */
 .ssrn-classification-panel {
-  background-color: var(--ssrn-surface-ice);
-  border: 1px solid var(--ssrn-border-subtle);
-  border-left: 3px solid var(--ssrn-navy-deep);
+  background-color: var(--surface-tint);
+  border: 1px solid var(--border-hairline);
+  border-left: 3px solid var(--ssrn-blue);
   border-radius: var(--radius-sm);
-  padding: 0.9rem 1.15rem;
-  margin: 0.95rem 0 1.15rem;
+  padding: 1rem 1.2rem;
+  margin: 1rem 0 1.2rem;
 }
 
 .ssrn-classification-panel h4 {
   font-family: var(--font-sans-body);
   font-size: 0.9rem;
   font-weight: 700;
-  color: var(--ssrn-navy-deep);
-  margin-bottom: 0.5rem;
+  color: var(--ink-navy);
+  margin-bottom: 0.55rem;
 }
 
 .ssrn-classification-panel ul {
   list-style: disc;
   padding-left: 1.2rem;
-  font-size: 0.88rem;
-  color: var(--ssrn-body-slate);
+  font-size: 0.89rem;
+  color: var(--ink-body);
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.4rem;
 }
 
-/* Botões de Ação (Padrão Botão "Follow" da SSRN #0D3B66) */
+/* Botões Padrão */
 .action-links {
   display: flex;
   flex-wrap: wrap;
   gap: 0.65rem;
-  margin-top: 0.5rem;
+  margin-top: 0.95rem;
 }
 
 .btn-primary {
   display: inline-block;
-  background-color: var(--ssrn-navy-deep);
+  background: linear-gradient(180deg, #184166 0%, #102D47 100%);
   color: #FFFFFF !important;
   font-family: var(--font-sans-body);
   font-weight: 600;
   font-size: 0.9rem;
-  padding: 0.5rem 1.1rem;
-  border-radius: 3px;
-  border: 1px solid var(--ssrn-navy-deep);
+  padding: 0.52rem 1.15rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid #102D47;
   text-decoration: none;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  box-shadow: 0 1px 3px rgba(16, 42, 67, 0.16);
+  transition: all 0.2s ease;
 }
 
 .btn-primary:hover {
-  background-color: var(--ssrn-logo-blue);
-  border-color: var(--ssrn-logo-blue);
+  background: linear-gradient(180deg, #1E4F7A 0%, #143857 100%);
+  border-color: #143857;
+  transform: translateY(-1px);
 }
 
 .btn-outline {
   display: inline-block;
   background-color: #FFFFFF;
-  color: var(--ssrn-logo-blue) !important;
+  color: var(--ink-petroleum) !important;
   font-family: var(--font-sans-body);
   font-weight: 600;
   font-size: 0.9rem;
-  padding: 0.5rem 1.05rem;
-  border-radius: 3px;
-  border: 1px solid var(--ssrn-logo-blue);
+  padding: 0.52rem 1.1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid #B7C9DC;
   text-decoration: none;
   transition: all 0.2s ease;
 }
 
 .btn-outline:hover {
-  background-color: var(--ssrn-surface-ice);
-  color: var(--ssrn-navy-deep) !important;
-  border-color: var(--ssrn-navy-deep);
+  background-color: var(--surface-tint);
+  border-color: var(--ssrn-blue);
+  color: var(--ink-navy) !important;
+}
+
+/* ==========================================================================
+   CARD INSTITUCIONAL DE DESTAQUE — PERGAMINHO MINERAL, PETRÓLEO & OURO FOSCO
+   (Sem preto duro, sem branco lavado — máxima coesão com a paleta editorial)
+   ========================================================================== */
+
+.event-card.event-card-institutional {
+  position: relative;
+  background:
+    radial-gradient(circle at 95% 6%, rgba(168, 137, 68, 0.16) 0%, rgba(168, 137, 68, 0.04) 40%, transparent 68%),
+    linear-gradient(145deg, var(--gold-surface-top) 0%, var(--gold-surface-end) 100%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid var(--gold-border);
+  border-top: 2px solid var(--gold-antique);
+  border-left: 4px solid var(--gold-antique);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    0 6px 20px rgba(16, 42, 67, 0.07);
+}
+
+.event-card.event-card-institutional:hover {
+  border-color: rgba(168, 137, 68, 0.58);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.95),
+    0 10px 26px rgba(16, 42, 67, 0.10);
+}
+
+/* Selos: Ouro-bronze fosco + Petróleo translúcido (zero caixa preta) */
+.event-card.event-card-institutional .badge-ssrn {
+  background-color: rgba(168, 137, 68, 0.16);
+  border: 1px solid rgba(168, 137, 68, 0.44);
+  color: var(--gold-deep);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.75rem;
+}
+
+.event-card.event-card-institutional .badge-meta {
+  background-color: rgba(22, 58, 89, 0.08);
+  border: 1px solid rgba(22, 58, 89, 0.22);
+  color: var(--ink-petroleum);
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.25rem 0.75rem;
+}
+
+.event-card.event-card-institutional h3 {
+  color: var(--ink-navy);
+  font-size: 1.24rem;
+}
+
+.event-card.event-card-institutional .pub-subtitle {
+  color: #365166;
+  margin-top: 0.45rem;
+  padding-top: 0.45rem;
+  border-top: 1px solid rgba(168, 137, 68, 0.25);
+}
+
+.event-card.event-card-institutional .item-meta {
+  color: #425B70;
+}
+
+/* Botão primário em Petróleo Institucional com filete Ouro Escovado */
+.event-card.event-card-institutional .btn-primary {
+  background: linear-gradient(180deg, #1B466B 0%, #12314D 100%);
+  border: 1px solid var(--gold-antique);
+  color: #FBF8F1 !important;
+  box-shadow:
+    inset 0 1px 0 rgba(236, 219, 179, 0.25),
+    0 2px 8px rgba(16, 42, 67, 0.15);
+}
+
+.event-card.event-card-institutional .btn-primary:hover {
+  background: linear-gradient(180deg, #215480 0%, #163B5C 100%);
+  border-color: #C2A052;
+  color: #FFFFFF !important;
+}
+
+.event-card.event-card-institutional .btn-outline {
+  background-color: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(22, 58, 89, 0.30);
+  color: var(--ink-navy) !important;
+}
+
+.event-card.event-card-institutional .btn-outline:hover {
+  background-color: rgba(255, 255, 255, 0.92);
+  border-color: var(--gold-antique);
+  color: var(--ink-navy) !important;
 }
 
 /* ==========================================================================
@@ -434,34 +549,40 @@ main {
 }
 
 .contact-grid li {
-  background-color: var(--ssrn-surface-card);
-  border: 1px solid var(--ssrn-border-subtle);
-  border-radius: var(--radius-sm);
-  padding: 0.95rem 1.2rem;
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.25rem;
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 0.25rem;
   box-shadow: var(--shadow-card);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.contact-grid li:hover {
+  border-color: #B7C9DC;
+  box-shadow: var(--shadow-hover);
 }
 
 .contact-label {
-  font-size: 0.84rem;
-  font-weight: 600;
-  color: var(--ssrn-meta-muted);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink-muted);
   text-transform: uppercase;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.04em;
 }
 
 .contact-grid a {
-  color: var(--ssrn-interactive);
+  color: var(--link-academic);
   font-weight: 600;
   font-size: 0.98rem;
   text-decoration: none;
-  word-break: break-all;
+  word-break: break-word;
 }
 
 .contact-grid a:hover {
-  color: var(--ssrn-navy-deep);
+  color: var(--ink-navy);
   text-decoration: underline;
 }
 
@@ -470,12 +591,12 @@ main {
    ========================================================================== */
 
 .site-footer {
-  background-color: var(--ssrn-navy-deep);
-  color: #E2E8F0;
-  padding: 1.75rem 0;
+  background: linear-gradient(180deg, #12314D 0%, #0E263D 100%);
+  color: #DCE6F0;
+  padding: 2rem 0;
   text-align: center;
   font-size: 0.92rem;
-  border-top: 3px solid var(--ssrn-logo-blue);
+  border-top: 2px solid var(--gold-antique);
 }
 
 /* ==========================================================================
@@ -484,12 +605,12 @@ main {
 
 @media (max-width: 768px) {
   .identity-block h1 {
-    font-size: 1.6rem;
+    font-size: 1.65rem;
   }
 
   .pub-card,
   .event-card {
-    padding: 1.2rem 1.25rem;
+    padding: 1.25rem 1.3rem;
   }
 
   .action-links {
@@ -501,123 +622,4 @@ main {
     text-align: center;
     width: 100%;
   }
-}
-/* ==========================================================================
-   CARD INSTITUCIONAL DE DESTAQUE — EDITORIAL LUXO SÓBRIO
-   Alabastro Translúcido • Preto Institucional Petróleo • Ouro Envelhecido
-   ========================================================================== */
-
-.event-card.event-card-institutional {
-  position: relative;
-  background:
-    radial-gradient(circle at 96% 4%, rgba(184, 151, 74, 0.14) 0%, rgba(184, 151, 74, 0.03) 38%, transparent 64%),
-    linear-gradient(155deg, rgba(255, 255, 255, 0.96) 0%, rgba(248, 245, 238, 0.88) 100%);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(156, 126, 59, 0.30);
-  border-top: 1px solid rgba(156, 126, 59, 0.45);
-  border-left: 4px solid #9C7E3B;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.95),
-    0 6px 20px rgba(15, 29, 36, 0.06);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
-}
-
-.event-card.event-card-institutional:hover {
-  border-color: rgba(156, 126, 59, 0.52);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 1),
-    0 10px 26px rgba(15, 29, 36, 0.10);
-}
-
-/* Selos superiores: Petróleo profundo + Ouro envelhecido contido */
-.event-card.event-card-institutional .pub-badge-row {
-  gap: 0.5rem;
-  margin-bottom: 0.9rem;
-}
-
-.event-card.event-card-institutional .badge-ssrn {
-  background-color: #0F1D24;
-  border: 1px solid rgba(156, 126, 59, 0.55);
-  color: #E7D5A7;
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  padding: 0.24rem 0.72rem;
-}
-
-.event-card.event-card-institutional .badge-meta {
-  background-color: rgba(156, 126, 59, 0.08);
-  border: 1px solid rgba(156, 126, 59, 0.28);
-  color: #6E5623;
-  font-size: 0.78rem;
-  font-weight: 600;
-  padding: 0.24rem 0.72rem;
-}
-
-/* Tipografia: Contraste limpo e hierarquia sem ruído */
-.event-card.event-card-institutional h3 {
-  color: #0F1D24;
-  font-size: 1.22rem;
-  line-height: 1.4;
-  margin-bottom: 0.6rem;
-}
-
-.event-card.event-card-institutional .pub-subtitle {
-  display: block;
-  font-family: var(--font-sans-body);
-  font-size: 0.95rem;
-  font-weight: 500;
-  color: #364954;
-  line-height: 1.5;
-  margin-top: 0.45rem;
-  padding-top: 0.45rem;
-  border-top: 1px solid rgba(156, 126, 59, 0.20);
-}
-
-.event-card.event-card-institutional .item-meta {
-  color: #46555E;
-  font-size: 0.93rem;
-  line-height: 1.65;
-}
-
-/* Botões: Preto institucional petróleo com acabamento em ouro envelhecido */
-.event-card.event-card-institutional .action-links {
-  margin-top: 1.1rem;
-}
-
-.event-card.event-card-institutional .btn-primary {
-  background: linear-gradient(180deg, #162A34 0%, #0D1B22 100%);
-  border: 1px solid #9C7E3B;
-  color: #F7F3E8 !important;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  box-shadow:
-    inset 0 1px 0 rgba(231, 213, 167, 0.22),
-    0 2px 8px rgba(15, 29, 36, 0.14);
-  transition: all 0.2s ease;
-}
-
-.event-card.event-card-institutional .btn-primary:hover {
-  background: linear-gradient(180deg, #1D3744 0%, #12242E 100%);
-  border-color: #BA994F;
-  color: #FFFFFF !important;
-  box-shadow:
-    inset 0 1px 0 rgba(231, 213, 167, 0.34),
-    0 4px 12px rgba(15, 29, 36, 0.20);
-}
-
-.event-card.event-card-institutional .btn-outline {
-  background-color: rgba(255, 255, 255, 0.72);
-  border: 1px solid rgba(15, 29, 36, 0.26);
-  color: #0F1D24 !important;
-  font-weight: 600;
-  transition: all 0.2s ease;
-}
-
-.event-card.event-card-institutional .btn-outline:hover {
-  background-color: rgba(156, 126, 59, 0.09);
-  border-color: #9C7E3B;
-  color: #0F1D24 !important;
 }
