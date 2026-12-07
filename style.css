@@ -515,3 +515,46 @@ main {
     width: 100%;
   }
 }
+/* Refinamento Tipográfico — Serifa Clássica Leve (EB Garamond) + Corpo Limpo */
+:root {
+  --font-serif-title: 'EB Garamond', Georgia, serif;
+}
+
+.identity-block h1 {
+  font-size: 2.35rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+}
+
+.section-header h2 {
+  font-size: 1.7rem;
+  font-weight: 500;
+}
+
+.ref-card h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.pub-card h3,
+.event-card h3 {
+  font-size: 1.42rem;
+  font-weight: 500;
+  line-height: 1.32;
+}
+
+.pub-subtitle {
+  font-family: var(--font-sans-body);
+  font-size: 0.96rem;
+  font-weight: 400;
+  color: var(--ssrn-body-slate);
+}
+
+.pub-subtitle-en {
+  font-size: 1.08rem;
+  font-weight: 400;
+}
+
+.item-meta {
+  font-weight: 400;
+}
